@@ -120,6 +120,41 @@ globalThis.GAT = globalThis.GAT || {};
   }
 
   /**
+   * Fallback free engine — clients5 dict-chrome-ex endpoint (resilient to gtx 429 rate limits).
+   * Response shape: [[ "translation", "sl" ]].
+   */
+  async function fetchDictExSingleChunk(chunk) {
+    const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=ka&q=${encodeURIComponent(chunk)}`;
+    const retryDelays = [500, 1500];
+
+    for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+      try {
+        const response = await fetch(url);
+        if (response.ok) {
+          const data = await response.json();
+          if (!Array.isArray(data) || data.length === 0) {
+            throw new Error('Unexpected dict-chrome-ex response');
+          }
+          const translated = data.map(seg => (Array.isArray(seg) ? seg[0] : seg) || '').join('');
+          const detectedLang = (Array.isArray(data[0]) && data[0][1]) || null;
+          return { translated, detectedLang };
+        }
+        if (attempt < retryDelays.length) {
+          await sleep(retryDelays[attempt]);
+          continue;
+        }
+        throw new Error(`dict-chrome-ex HTTP ${response.status}`);
+      } catch (err) {
+        if (attempt < retryDelays.length && (err.name === 'TypeError' || String(err.message || '').includes('HTTP'))) {
+          await sleep(retryDelays[attempt]);
+          continue;
+        }
+        throw err;
+      }
+    }
+  }
+
+  /**
    * Free engine translation of arbitrary length text.
    */
   async function translateFree(text) {
@@ -132,7 +167,14 @@ globalThis.GAT = globalThis.GAT || {};
     let detected = null;
 
     for (const chunk of chunks) {
-      const result = await fetchFreeSingleChunk(chunk);
+      let result;
+      try {
+        result = await fetchFreeSingleChunk(chunk);
+      } catch (gtxErr) {
+        // Primary gtx endpoint failed (429 / blocked) — fall back to dict-chrome-ex
+        result = await fetchDictExSingleChunk(chunk);
+        engineStatus = 'ok';
+      }
       translatedChunks.push(result.translated);
       if (!detected && result.detectedLang) {
         detected = result.detectedLang;
@@ -228,15 +270,19 @@ globalThis.GAT = globalThis.GAT || {};
         return await translateGemini(text, settings.geminiKey, settings.geminiModel);
       } catch (err) {
         // Silently fall back to the free engine
-        return await translateFree(text);
+        try {
+          return await translateFree(text);
+        } catch (freeErr) {
+          return { translated: null, detectedLang: null };
+        }
       }
     }
 
     try {
       return await translateFree(text);
     } catch (err) {
-      // If translation fails completely after retries, return original text to avoid crash
-      return { translated: text, detectedLang: null };
+      // Both endpoints exhausted — report failure (content script keeps the original)
+      return { translated: null, detectedLang: null };
     }
   }
 
