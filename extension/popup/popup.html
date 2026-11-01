@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ქართული ავტო-მთარგმნელი</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <main class="popup-card">
+
+    <!-- Top Georgian Ornament Ribbon -->
+    <div class="ornament-ribbon" aria-hidden="true"></div>
+
+    <!-- 1. Header with subtle decorative watermark 'ქ' -->
+    <header class="popup-header">
+      <div class="watermark-letter" aria-hidden="true">ქ</div>
+      <div class="header-content">
+        <div class="header-top">
+          <h1 class="app-name">ქართული ავტო-მთარგმნელი</h1>
+          <div class="header-right-group">
+            <span class="demo-badge" id="demo-badge" style="display: none;">დემო რეჟიმი</span>
+            <div class="header-ornament-badge" aria-hidden="true">❖</div>
+          </div>
+        </div>
+        <div class="status-line">
+          <span class="status-floret" aria-hidden="true">❖</span>
+          <span id="site-status">youtube.com · ითარგმნა ქართულად</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="popup-body">
+      <!-- 2. Big Toggle Row: Per-site switch -->
+      <section class="toggle-row">
+        <span class="toggle-label" id="main-toggle-lbl">ავტომატური თარგმნა</span>
+        <button type="button" class="switch-control" role="switch" id="main-toggle" aria-checked="true" aria-labelledby="main-toggle-lbl">
+          <span class="switch-knob"></span>
+        </button>
+      </section>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="divider-glyph">❖</span>
+      </div>
+
+      <!-- 3. Language Row -->
+      <section class="language-box">
+        <span class="language-text" id="lang-display">ინგლისური → ქართული</span>
+        <span class="language-flourish" aria-hidden="true">❖❖</span>
+      </section>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="divider-glyph">❖</span>
+      </div>
+
+      <!-- 4. Price Row -->
+      <section class="price-box">
+        <div class="price-header-row">
+          <span class="price-title" id="price-toggle-lbl">ფასების კონვერტაცია ლარში</span>
+          <button type="button" class="switch-control" role="switch" id="price-toggle" aria-checked="true" aria-labelledby="price-toggle-lbl">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+        <div class="price-sub" id="price-rate-sub">1 USD = 2,71 ₾ · 24 სათის კურსი</div>
+      </section>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="divider-glyph">❖</span>
+      </div>
+
+      <!-- 5. Chips Section -->
+      <section class="chips-section">
+        <div class="chips-label">ყოველთვის ითარგმნება:</div>
+        <div class="chips-group" id="always-chips">
+          <button type="button" class="chip-item">amazon.com</button>
+          <button type="button" class="chip-item">ebay.com</button>
+          <button type="button" class="chip-item">reddit.com</button>
+        </div>
+      </section>
+
+      <!-- 6. Session Stats Row -->
+      <section class="stats-banner">
+        <span class="stats-floret" aria-hidden="true">❖</span>
+        <span id="session-stats-text">ამ სესიაში ითარგმნა 1 240 სიტყვა</span>
+      </section>
+    </div>
+
+    <!-- 7. Footer -->
+    <footer class="popup-footer">
+      <a href="../options/options.html" id="options-link" class="footer-link">მორგება</a>
+      <kbd class="shortcut-hint">Alt+Shift+G</kbd>
+    </footer>
+
+    <!-- Bottom Georgian Ornament Ribbon -->
+    <div class="ornament-ribbon ornament-ribbon-bottom" aria-hidden="true"></div>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

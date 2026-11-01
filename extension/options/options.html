@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>მორგება — ქართული ავტო-მთარგმნელი</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+
+  <main class="options-container">
+    <div class="options-card">
+
+      <!-- Top Georgian Ornament Ribbon -->
+      <div class="ornament-ribbon" aria-hidden="true"></div>
+
+      <!-- 1. Header with decorative watermark 'ქ' -->
+      <header class="options-header">
+        <div class="watermark-letter" aria-hidden="true">ქ</div>
+        <div class="header-inner">
+          <div class="header-title-row">
+            <h1 class="page-title">მორგება — ქართული ავტო-მთარგმნელი</h1>
+            <div class="header-badge-group">
+              <span class="demo-badge" id="demo-badge" style="display: none;">დემო რეჟიმი</span>
+              <div class="header-ornament-badge" aria-hidden="true">❖</div>
+            </div>
+          </div>
+          <div class="save-toast" id="save-toast" aria-live="polite">ცვლილებები შენახულია</div>
+        </div>
+      </header>
+
+      <div class="options-body">
+
+        <!-- 2. "ზოგადი" Section -->
+        <section class="config-section">
+          <h2 class="section-title">
+            <span class="section-glyph" aria-hidden="true">❖</span>
+            ზოგადი
+          </h2>
+          <div class="section-content">
+            <div class="toggle-row">
+              <span class="toggle-label" id="lbl-auto-translate">გლობალური ავტოთარგმნა</span>
+              <button type="button" class="switch-control" role="switch" id="opt-auto-translate" aria-checked="true" aria-labelledby="lbl-auto-translate">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-label" id="lbl-price-conv">ფასების კონვერტაცია ლარში</span>
+              <button type="button" class="switch-control" role="switch" id="opt-price-conv" aria-checked="true" aria-labelledby="lbl-price-conv">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-glyph">❖</span>
+        </div>
+
+        <!-- 3. "საიტები" Section -->
+        <section class="config-section">
+          <h2 class="section-title">
+            <span class="section-glyph" aria-hidden="true">❖</span>
+            საიტები
+          </h2>
+          <div class="section-content">
+            <!-- Always list -->
+            <div class="chip-editor-group">
+              <label class="group-label" for="always-input">ყოველთვის ითარგმნება</label>
+              <div class="input-action-row">
+                <input type="text" id="always-input" class="text-input" placeholder="მაგ. wikipedia.org">
+                <button type="button" id="always-add-btn" class="action-btn">დამატება</button>
+              </div>
+              <div class="chips-list" id="always-chips-list"></div>
+            </div>
+
+            <!-- Never list -->
+            <div class="chip-editor-group">
+              <label class="group-label" for="never-input">არასოდეს ითარგმნება</label>
+              <div class="input-action-row">
+                <input type="text" id="never-input" class="text-input" placeholder="მაგ. bank.ge">
+                <button type="button" id="never-add-btn" class="action-btn">დამატება</button>
+              </div>
+              <div class="chips-list" id="never-chips-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-glyph">❖</span>
+        </div>
+
+        <!-- 4. "თარგმნის ძრავა" Section -->
+        <section class="config-section">
+          <h2 class="section-title">
+            <span class="section-glyph" aria-hidden="true">❖</span>
+            თარგმნის ძრავა
+          </h2>
+          <div class="section-content">
+            <div class="radio-group" role="radiogroup">
+              <label class="radio-label">
+                <input type="radio" name="engine" value="free" id="engine-free" checked>
+                <span class="radio-custom"></span>
+                <span class="radio-text">უფასო (სწრაფი)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="engine" value="gemini" id="engine-gemini">
+                <span class="radio-custom"></span>
+                <span class="radio-text">Gemini API (ხარისხიანი)</span>
+              </label>
+            </div>
+
+            <!-- Gemini Details (shown when Gemini is selected) -->
+            <div class="gemini-details-box" id="gemini-details-box" style="display: none;">
+              <div class="form-field">
+                <label class="field-label" for="gemini-key-input">Gemini API გასაღები</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="gemini-key-input" class="text-input" placeholder="AIzaSy...">
+                  <button type="button" id="toggle-key-visibility" class="reveal-btn" aria-label="გასაღების ჩვენება/დამალვა">👁</button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="gemini-model-input">მოდელი</label>
+                <input type="text" id="gemini-model-input" class="text-input" value="gemini-2.0-flash">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-glyph">❖</span>
+        </div>
+
+        <!-- 5. "სტატისტიკა" Section -->
+        <section class="config-section">
+          <h2 class="section-title">
+            <span class="section-glyph" aria-hidden="true">❖</span>
+            სტატისტიკა
+          </h2>
+          <div class="section-content stats-horizontal-row">
+            <div class="stats-counter-box">
+              <span class="stats-counter-title">სულ ნათარგმნი სიტყვები:</span>
+              <span class="stats-counter-value" id="total-words-display">0</span>
+            </div>
+            <button type="button" id="clear-stats-btn" class="action-btn action-btn-secondary">სტატისტიკის გასუფთავება</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 6. Footer -->
+      <footer class="options-footer">
+        <span>ვერსია 1.0.0 · მონაცემები 100% ლოკალურია · Zero-Telemetry</span>
+      </footer>
+
+      <!-- Bottom Georgian Ornament Ribbon -->
+      <div class="ornament-ribbon ornament-ribbon-bottom" aria-hidden="true"></div>
+
+    </div>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

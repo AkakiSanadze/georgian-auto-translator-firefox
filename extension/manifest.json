@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "ქართული ავტო-მთარგმნელი",
+  "version": "1.0.0",
+  "description": "უცხოური გვერდების ავტომატური თარგმნა ქართულად და ფასების კონვერტაცია ლარში",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "georgian-auto-translator@akakisanadze.dev",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background/rates.js",
+      "background/translate-engine.js",
+      "background/messaging.js",
+      "background/event-page.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ქართული ავტო-მთარგმნელი",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-auto-translate": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "ავტომატური თარგმნის ჩართვა/გამორთვა"
+    }
+  }
+}
