@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
   "name": "ქართული ავტო-მთარგმნელი",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "უცხოური გვერდების ავტომატური თარგმნა ქართულად და ფასების კონვერტაცია ლარში",
   "browser_specific_settings": {
     "gecko": {
       "id": "georgian-auto-translator@akakisanadze.dev",
       "strict_min_version": "128.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "permissions": [
